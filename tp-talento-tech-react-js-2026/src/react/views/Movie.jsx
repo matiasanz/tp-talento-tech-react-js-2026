@@ -24,9 +24,6 @@ export default () => {
 
     const [showings, setShowings] = useState([]) 
 
-    console.log(JSON.stringify(movie, null, 2))
-    const {summary="", cast=[], } = movie??{}
-
     useEffect(()=>{
         moviesRepo.findById(productId)
             .then(setMovie)
@@ -41,17 +38,19 @@ export default () => {
     return (
         <>
             <Loading isLoaded={movie} >
-                <MovieEntry {...movie}/>
-                <ul>
-                    <li>Sinopsis: {summary}</li>
-                    <li>Reparto:
-                        <ul>
-                            { cast.map(({name, lastName}, index) => (<li key={index}>{name} {lastName}</li>) ) }
-                            
-                        </ul>
-                    </li>
-                </ul>
-                <BuyTicketsForm movie={movie} showings={showings}/>
+                { ()=> <>
+                    <MovieEntry {...movie}/>
+                    <ul>
+                        <li>Sinopsis: {movie.summary}</li>
+                        <li>Reparto:
+                            <ul>
+                                { movie.cast.map(({name, lastName}, index) => (<li key={index}>{name} {lastName}</li>) ) }
+                                
+                            </ul>
+                        </li>
+                    </ul>
+                    <BuyTicketsForm movie={movie} showings={showings}/>
+                </>}
             </Loading>
         </>
     )
