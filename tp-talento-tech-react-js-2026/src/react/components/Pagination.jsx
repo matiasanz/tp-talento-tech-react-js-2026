@@ -31,5 +31,5 @@ export default ({onFetchNext, canFetchNext, elements, alt, children}) => {
                 )
             }
         </>
-    ): {alt}
+    ): alt
 }

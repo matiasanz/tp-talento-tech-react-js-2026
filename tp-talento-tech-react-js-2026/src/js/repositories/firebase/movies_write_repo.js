@@ -1,14 +1,21 @@
 import { BasicWriteRepo } from "./utils/basic_write_repo";
 import { normalizeValueForSearch } from "../utils/search";
+import { Person } from "../../domain/movie";
 
 const mapMovie = m => {
-    if (m.poster == null) {
-        console.error(new Error(JSON.stringify(m, null, 2)))
+    const castSearchIndex = []
+    const cast = []
+    for(const actor of m.cast){
+        cast.push({...new Person(actor)})
+        if(actor.includeInSearch){
+            castSearchIndex.push(`${actor.name} ${actor.lastName}`)
+        }
     }
 
     return {
         ...m,
-        searchValue: buildSearchValue([m.title]), 
+        cast,
+        searchValue: buildSearchValue([m.title, ...castSearchIndex]), 
         durationMinutes: parseDuration(m.durationMinutes)
     }
 }
