@@ -1,4 +1,4 @@
-import imagesRepo, {UnsupportedMediaTypeError} from "./src/repositories/images_repo";
+import {imagesRepo, UnsupportedMediaTypeError} from "./src/repositories/images_repo";
 import { method, responseError } from "./src/utils/server";
 
 

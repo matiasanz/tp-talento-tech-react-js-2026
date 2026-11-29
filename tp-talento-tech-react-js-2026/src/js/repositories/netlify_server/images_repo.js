@@ -3,7 +3,7 @@ class Repository {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.readAsDataURL(imgFile);
-    
+            reader.onerror = err => reject(new Error("failed to read file: "+err.message));
             reader.onload = async () => {
                 const base64String = reader.result.split(",")[1];
     
@@ -24,10 +24,7 @@ class Repository {
                     })
                     .catch(reject)
             };
-    
-            reader.onerror = () => reject(new Error("failed to read file"));
         })
-
     };
 
 }

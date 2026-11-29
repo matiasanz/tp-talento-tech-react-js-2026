@@ -1,5 +1,3 @@
-import { apiClient } from "./client/config"
-
 class Repository {
     constructor(client){
         this.client = client
@@ -10,4 +8,4 @@ class Repository {
     }
 }
 
-export default new Repository(apiClient)
+export default Repository
