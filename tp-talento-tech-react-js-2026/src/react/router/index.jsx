@@ -17,7 +17,7 @@ export default () => {
                     return
                 }
     
-                if(route.requireRole !== undefined){
+                if(route.requireRole){
                     navigate(paths.HOME)
                 }
             }
@@ -29,11 +29,12 @@ export default () => {
     return (
         <Routes>
             {
-                routes.map(({path, element, alias, requireRole}) => admitRoute(requireRole, user)?
+                user.isLoaded && (!user.exists || user.role !== "") &&
+                routes.map(({path, element, alias, requireRole}) => admitRoute(requireRole, user) &&
                     <>
                         { ARoute(path, element) }
                         { alias && alias.map(a => ARoute(a, element)) }
-                    </>: null
+                    </>
                 )
             }
         </Routes>
