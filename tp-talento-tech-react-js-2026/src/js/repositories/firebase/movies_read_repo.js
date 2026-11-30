@@ -2,9 +2,9 @@ import { ReadClient } from "./client/read_client";
 import { Movie, MovieEntry } from "../../domain/movie";
 import { normalizeValueForSearch } from "../utils/search";
 
-const mapMovieEntry = m => new MovieEntry(m.id, m.title, m.durationMinutes, m.poster, m.releaseDate)
+const mapMovieEntry = m => new MovieEntry(m)
 
-const mapMovie = m => new Movie(m.id, m.title, m.durationMinutes, m.poster, m.releaseDate, m.searchValue)
+const mapMovie = m => new Movie(m)
 
 class ReadRepository{
     constructor(){
