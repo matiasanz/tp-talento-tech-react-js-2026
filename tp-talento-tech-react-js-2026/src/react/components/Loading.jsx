@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 
 export default ({children, isLoaded, delay = 300}) => {
     if(isLoaded){
-        return children
+        return children instanceof Function? children(): children
     }
     
     const [show, setShow] = useState(false);
