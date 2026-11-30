@@ -11,11 +11,7 @@ export class ImgBBClient{
         this.url = url
     }
 
-    async uploadFile(imgFile) {
-        const formData = new FormData();
-        
-        formData.append("image", imgFile);
-
+    async uploadFile(formData) {
         const response = await fetch(this.url.toString(), {
             method: "POST",
             body: formData,
@@ -38,7 +34,7 @@ export class ImgBBClient{
 
 
 // errors
-class UnsupportedMediaTypeError extends Error{
+export class UnsupportedMediaTypeError extends Error{
     constructor(message){
         super(message)
     }

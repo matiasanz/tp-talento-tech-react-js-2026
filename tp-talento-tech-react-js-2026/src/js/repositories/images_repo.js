@@ -1,3 +1,3 @@
-import imagesRepo from "./imgbb/images_repo"
+import imagesRepo from "./netlify_server/images_repo"
 
 export default imagesRepo
