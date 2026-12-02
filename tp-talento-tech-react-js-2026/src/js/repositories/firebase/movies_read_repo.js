@@ -8,7 +8,7 @@ const mapMovie = m => new Movie(m)
 
 class ReadRepository{
     constructor(){
-        this.client = new ReadClient('movies')
+        this.client = new ReadClient("movies")
     }
 
     async findAll(pagination = null, mapper = mapMovieEntry){
