@@ -1,5 +1,6 @@
 import Footer from "./Footer";
 import Header from "./Header";
+import './index.css'
 
 export default ({children}) => (
     <>
@@ -9,7 +10,7 @@ export default ({children}) => (
         <main>
             {children}
         </main>
-        <footer>
+       <footer>
             <Footer></Footer>
         </footer>
     </>
