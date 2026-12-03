@@ -10,7 +10,7 @@ export default ({children}) => (
         <main>
             {children}
         </main>
-       <footer>
+       <footer className="bg-gray-900 text-gray-300 p-6">
             <Footer></Footer>
         </footer>
     </>
