@@ -7,14 +7,14 @@ import { withPreventDefault } from "../../utils"
 
 const { HOME, ABOUT, CART, ADMIN } = paths
 
-export default ({onLogin}) => {
+export default ({ onLogin }) => {
     const { user } = useSessionUser()
     
     const onClickLogin = withPreventDefault(onLogin)
 
     return (
-        <nav className="bg-gray-900 text-gray-300 px-4 sm:px-6 py-3 mb-5 border-b border-gray-800 shadow-md">
-            <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 sm:gap-4">
+        <nav className="text-gray-300">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
                 <Link to={HOME} className="navlink">
                     Inicio
                 </Link>
@@ -35,16 +35,22 @@ export default ({onLogin}) => {
                         </Link>
                     )}
 
-                    {!user.exists && user.isLoaded ? (
-                        <button onClick={onClickLogin}
-                            className="px-3 py-2 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-500 transition"
-                        >
-                            Iniciar sesión
-                        </button>
-                    ) : (
-                        <span className="text-sm text-gray-400">
-                            Hola, {user.name || "Usuario"}
-                        </span>
+                    {user.isLoaded && (
+                        !user.exists ? (
+                            <button
+                                onClick={onClickLogin}
+                                className="px-3 py-2 rounded-md text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-500 cursor-pointer transition"
+                            >
+                                Iniciar sesión
+                            </button>
+                        ) : (
+                            <button
+                                onClick={onClickLogin}
+                                className="px-3 py-2 rounded-md text-sm font-medium bg-slate-800 text-white border border-slate-700 hover:bg-slate-700 cursor-pointer transition"
+                            >
+                                Sesión
+                            </button>
+                        )
                     )}
                 </div>
             </div>
