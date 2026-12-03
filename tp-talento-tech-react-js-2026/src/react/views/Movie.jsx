@@ -24,16 +24,19 @@ export default () => {
 
     const [showings, setShowings] = useState([]) 
 
-    useEffect(()=>{
-        moviesRepo.findById(productId)
-            .then(setMovie)
-            .catch(handleError)    
+    useEffect(() => {
+        setMovie(null);
+        setShowings([]);
 
-        showingsRepo.findByMovieId(productId)
-            .then(setShowings)
-            .catch(handleError)
-
-    }, [productId])
+        Promise.all([
+            moviesRepo.findById(productId),
+            showingsRepo.findByMovieId(productId)
+        ]).then(([fetchedMovie, fetchedShowings]) => {
+            setMovie(fetchedMovie);
+            setShowings(fetchedShowings);
+        })
+        .catch(handleError);
+    }, [productId, handleError]);
 
     return (
         <>
