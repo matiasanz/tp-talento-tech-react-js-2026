@@ -46,7 +46,7 @@ export default function MoviesList() {
                 )
             })
             .catch(handleError)
-    }, [handleError])
+    }, [])
 
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -89,7 +89,7 @@ export default function MoviesList() {
 export const MovieEntry = ({title, poster, durationMinutes}) =>
 <>
     <h3>{title}</h3>
-    <img src={poster} alt={title} />
+    <img src={poster || "/assets/placeholders/movie-poster.jpg"} alt={title} />
     <ul>
         <li>duración: {formatDuration(durationMinutes)}</li>
     </ul>

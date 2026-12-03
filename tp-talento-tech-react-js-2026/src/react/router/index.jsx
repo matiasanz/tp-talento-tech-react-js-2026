@@ -10,30 +10,26 @@ export default () => {
     const { pathname } = useLocation()
 
     useEffect(()=>{
-        const unsubscribe = onAuthStateChange(user=>{
-            if(user === null){
-                const route = routes.find(({path}) => matchPath({path}, pathname))
-                if(route === null){
-                    return
-                }
-    
-                if(route.requireRole !== undefined){
-                    navigate(paths.HOME)
-                }
+         if(user.isLoaded && !user.exists) {
+            const route = routes.find(({path}) => matchPath({path}, pathname))
+            if(route === null){
+                return
             }
-        })
 
-        return unsubscribe
-    }, [])
+            if(route.requireRole){
+                navigate(paths.HOME)
+            }
+         }
+    }, [user.exists, user.isLoaded])
 
     return (
         <Routes>
             {
-                routes.map(({path, element, alias, requireRole}) => admitRoute(requireRole, user)?
+                routes.map(({path, element, alias, requireRole}) => admitRoute(requireRole, user) &&
                     <>
                         { ARoute(path, element) }
                         { alias && alias.map(a => ARoute(a, element)) }
-                    </>: null
+                    </>
                 )
             }
         </Routes>
