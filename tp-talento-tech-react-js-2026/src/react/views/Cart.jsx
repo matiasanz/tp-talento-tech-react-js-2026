@@ -13,6 +13,7 @@ import { ShowingItem } from "../../js/domain/cart"
 export default () => {
     const cart = useCart()
     const [message, setMessage] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -26,7 +27,7 @@ export default () => {
     const { user } = useSessionUser()
 
     const onClickConfirmPurchase = withPreventDefault(() => {
-        onConfirmPurchase(setMessage, navigate)(user, cart)
+        onConfirmPurchase(setMessage, setIsSubmitting, navigate)(user, cart)
     })
 
     return cart.items.length > 0 ? (
@@ -35,7 +36,7 @@ export default () => {
                 {cart.items.map((item, index) => (
                     <Item
                         key={item.id ?? index}
-                        canEdit={true}
+                        canEdit={!isSubmitting}
                         item={item}
                         cart={cart}
                         index={index}
@@ -49,14 +50,22 @@ export default () => {
                 <p>Aún no has iniciado sesión, hazlo para poder confirmar la compra.</p>
             ) : (
                 <div>
-                    <button type="button" onClick={onClickConfirmPurchase}>
-                        Confirmar Compra
+                    <button
+                        type="button"
+                        onClick={onClickConfirmPurchase}
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? "Procesando compra..." : "Confirmar Compra"}
                     </button>
                     <p>{message}</p>
                 </div>
             )}
 
-            <button type="button" onClick={() => onClickClearCart(cart)}>
+            <button
+                type="button"
+                onClick={() => onClickClearCart(cart)}
+                disabled={isSubmitting}
+            >
                 <img src="/assets/icons/delete.svg" alt="Vaciar carrito" />
                 Vaciar carrito
             </button>
@@ -66,11 +75,14 @@ export default () => {
     )
 }
 
-const onConfirmPurchase = (setMessage, navigate) => (user, cart, dateTime = new Date()) => {
+const onConfirmPurchase = (setMessage, setIsSubmitting, navigate) => (user, cart, dateTime = new Date()) => {
     if (!user.exists) {
         setMessage("Primero debe iniciar sesión")
         return
     }
+
+    setIsSubmitting(true)
+    setMessage("")
 
     const { items } = cart
     const purchase = new Purchase(items, user.id, dateTime)
@@ -90,6 +102,9 @@ const onConfirmPurchase = (setMessage, navigate) => (user, cart, dateTime = new 
         .catch(err => {
             console.error(err)
             setMessage("Se ha producido un error. Verifique si se realizó la transferencia, reintente y si el problema persiste, comuníquese con la boletería del local.")
+        })
+        .finally(() => {
+            setIsSubmitting(false)
         })
 }
 
