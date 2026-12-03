@@ -46,7 +46,7 @@ export default function MoviesList() {
                 )
             })
             .catch(handleError)
-    }, [handleError])
+    }, [])
 
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -114,3 +114,4 @@ export const MovieEntry = ({ title, poster, durationMinutes }) => (
         </div>
     </>
 )
+
