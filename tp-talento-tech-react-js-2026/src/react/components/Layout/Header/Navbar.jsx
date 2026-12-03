@@ -15,7 +15,6 @@ export default ({onLogin}) => {
     return (
         <nav className="bg-gray-900 text-gray-300 px-4 sm:px-6 py-3 mb-5 border-b border-gray-800 shadow-md">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 sm:gap-4">
-                {/* Enlaces principales (izquierda) */}
                 <Link to={HOME} className="navlink">
                     Inicio
                 </Link>
@@ -26,7 +25,6 @@ export default ({onLogin}) => {
                     Carrito
                 </Link>
 
-                {/* Acciones de usuario (derecha) */}
                 <div className="sm:ml-auto flex items-center gap-2 sm:gap-3">
                     {user.role === UserRole.ADMIN && (
                         <Link 
