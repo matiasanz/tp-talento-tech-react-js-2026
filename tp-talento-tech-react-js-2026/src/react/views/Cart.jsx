@@ -45,7 +45,7 @@ export default () => {
 
             {cart.items.length > 0 ? (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-                    {/* Columna izquierda: Lista de productos */}
+
                     <div className="lg:col-span-2 bg-gray-900 border border-gray-800 rounded-2xl p-5 sm:p-6 shadow-xl text-gray-100">
                         <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-800">
                             <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
@@ -80,7 +80,6 @@ export default () => {
                         </ul>
                     </div>
 
-                    {/* Columna derecha: Resumen y pago */}
                     <aside className="bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-xl text-gray-100 lg:sticky lg:top-6 space-y-5">
                         <h2 className="text-lg font-semibold text-gray-100 border-b border-gray-800 pb-3">
                             Resumen de compra
