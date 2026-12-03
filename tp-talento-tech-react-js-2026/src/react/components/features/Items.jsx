@@ -8,7 +8,7 @@ export default ({ canEdit, item, cart, index }) => {
     const id = item.id ?? index
 
     return (
-        <li className="py-4 first:pt-0 last:pb-0 flex gap-4 items-start sm:items-center justify-between">
+        <article className="w-full flex gap-4 items-start sm:items-center justify-between">
             {item instanceof ShowingItem ? (
                 <ShowingItemDetail {...item} />
             ) : (
@@ -29,12 +29,12 @@ export default ({ canEdit, item, cart, index }) => {
                     <span className="hidden sm:inline">Eliminar</span>
                 </button>
             )}
-        </li>
+        </article>
     )
 }
 
 const ShowingItemDetail = ({ movie, showing, seats }) => (
-    <div className="flex gap-4 items-start sm:items-center min-w-0">
+    <div className="flex-1 flex gap-4 items-start sm:items-center min-w-0">
         <Link to={paths.PRODUCT(movie.id)} className="shrink-0 group">
             <img
                 src={movie.poster || "/assets/placeholders/movie-poster.jpg"}
@@ -74,7 +74,7 @@ const ShowingItemDetail = ({ movie, showing, seats }) => (
 )
 
 const GenericItemDetail = ({ item, index }) => (
-    <div className="space-y-1 min-w-0">
+    <div className="flex-1 space-y-1 min-w-0">
         <h3 className="font-semibold text-gray-100 text-base truncate">
             {item.title ?? item.name ?? `Ítem #${index + 1}`}
         </h3>

@@ -69,14 +69,16 @@ export default () => {
 
                         <ul className="divide-y divide-gray-800">
                             {cart.items.map((item, index) => (
-                                <Item
-                                    key={item.id ?? index}
-                                    canEdit={!isSubmitting}
-                                    item={item}
-                                    cart={cart}
-                                    index={index}
-                                />
+                                <li key={item.id ?? index} className="py-4 first:pt-0 last:pb-0">
+                                    <Item
+                                        canEdit={!isSubmitting}
+                                        item={item}
+                                        cart={cart}
+                                        index={index}
+                                    />
+                                </li>
                             ))}
+
                         </ul>
                     </div>
 
