@@ -4,7 +4,7 @@ import './index.css'
 
 export default ({children}) => (
     <>
-        <header>
+        <header className="bg-gray-900 text-gray-300 border-b border-gray-800 shadow-md mb-6">
             <Header></Header>
         </header>
         <main>

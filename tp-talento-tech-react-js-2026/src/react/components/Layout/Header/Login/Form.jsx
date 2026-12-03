@@ -30,13 +30,13 @@ function UserForm({title, onSubmit, expectedErrors}){
     <>
         <h2>{title}</h2>
         <form onSubmit={handleUserForm({email, password}, onSubmit, setMessage, setSubmitDisabled, expectedErrors, handleError)}>
-            <input type="email" required autoComplete='on'
+            <input id={`${title}-email`} type="email" required autoComplete='on'
                 placeholder="Correo electrónico"
                 value={email}
                 onChange={onChange(setEmail)}
             />
 
-            <input type="password" required autoComplete='on'
+            <input id={`${title}-password`} type="password" required autoComplete='on'
                 placeholder="Contraseña"
                 value={password}
                 onChange={onChange(setPassword)}
