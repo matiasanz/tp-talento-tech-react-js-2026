@@ -20,7 +20,6 @@ export default function Pagination({ onFetchNext, canFetchNext, elements, alt, c
 
     return elements.length ? (
         <div className="w-full flex flex-col">
-            {/* Grilla responsiva con ancho mínimo de 220px por tarjeta */}
             <div className="w-full grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-6">
                 {elements.map((e, index) => (
                     <div key={e.id ?? index} className="flex">
@@ -29,7 +28,6 @@ export default function Pagination({ onFetchNext, canFetchNext, elements, alt, c
                 ))}
             </div>
 
-            {/* Botón Mostrar más centrado abajo */}
             {canFetchNext && enabledButton && (
                 <div className="w-full mt-8 flex justify-center">
                     <button

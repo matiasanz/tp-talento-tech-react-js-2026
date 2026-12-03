@@ -59,7 +59,6 @@ export default function MoviesList() {
     return (
         <Loading isLoaded={movies.length > 0 || searchValue !== ""}>
             <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-                {/* Barra de búsqueda */}
                 <form onSubmit={e => e.preventDefault()} className="mb-8 max-w-md">
                     <input
                         type="search"
@@ -70,7 +69,6 @@ export default function MoviesList() {
                     />
                 </form>
 
-                {/* Grilla paginada */}
                 <Pagination
                     alt={
                         <p className="text-center text-gray-400 py-12">
