@@ -18,7 +18,7 @@ export class ImgBBClient{
         })
 
         const result = await response.json();        
-
+ 
         if (!response.ok || !result.success) {
             if(response.status == 400 && result.error != null && result.error.status === 415){
                 throw new UnsupportedMediaTypeError(result.error.message)

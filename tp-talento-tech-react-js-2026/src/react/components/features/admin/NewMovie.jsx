@@ -5,7 +5,7 @@ import moviesRepo from "../../../../js/repositories/movies_write_repo"
 import { useNavigate } from "react-router-dom"
 import paths from "../../../router/paths"
 import { updateAttributes } from "../../utils"
-import { useErrorHandler } from "../../../context/error_handler"
+import { ErrPayloadTooLarge, TimeoutError } from "../../../../js/repositories/netlify_server/images_repo"
 const inputClass = "w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
 const labelClass = "block text-xs font-medium text-gray-300 mb-1.5"
 
@@ -15,12 +15,21 @@ export default () => {
     const nextPersonId = useRef(2)
     const navigate = useNavigate()
 
-    const { handleError } = useErrorHandler()
-
     const onSubmitForm = event => sendValue(event, movie, setResultMessage, navigate)
     const onChangeInputValue = updateAttributes(setMovie)
 
-    const onUpdateFile = updateFile(setMovie, handleError)
+    const onUpdateFile = updateFile(m => {
+        setResultMessage('')
+        setMovie(m)
+    }, err => {
+        const msg = 
+            err instanceof ErrPayloadTooLarge? "El archivo del poster es demasiado grande."
+            : err instanceof TimeoutError? "La subida tardó demasiado. Intenta con una imagen más liviana o revisa tu conexión."
+            : "Se produjo un error al crear el archivo. Reintente y si el error persiste, vuelva en unos minutos.";
+        
+        
+        setResultMessage(msg)
+    })
 
     return (
         <div className="space-y-4">
@@ -100,18 +109,18 @@ export default () => {
                     nextPersonId={nextPersonId}
                 />
 
+                {resultMessage && (
+                    <p className="p-3 rounded-lg bg-red-950/50 border border-red-500/30 text-sm text-red-300">
+                        {resultMessage}
+                    </p>
+                )}
+
                 <input
                     type="submit"
                     value="Enviar"
                     className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 cursor-pointer transition shadow-sm"
                 />
             </form>
-
-            {resultMessage && (
-                <p className="p-3 rounded-lg bg-red-950/50 border border-red-500/30 text-sm text-red-300">
-                    {resultMessage}
-                </p>
-            )}
         </div>
     )
 }
@@ -259,7 +268,6 @@ function updateFile(setState, handleError) {
 
         try{
             const result = await imagesRepo.saveImage(files[0])
-                
             setState(current => ({
                 ...current,
                 [name]: result.data.url
@@ -270,7 +278,7 @@ function updateFile(setState, handleError) {
     }
 }
 
-function sendValue(event, value, setResultMessage, navigate) {   
+function sendValue(event, value, setResultMessage, navigate) {  
     event.preventDefault()
     moviesRepo.insert(value)
         .then(({ id }) => navigate(paths.PRODUCT(id)))
