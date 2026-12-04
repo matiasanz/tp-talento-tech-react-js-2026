@@ -1,0 +1,11 @@
+@reference "tailwindcss";
+
+@layer components {
+    .navlink {
+        @apply px-3.5 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white transition;
+    }
+
+    .navlink[aria-disabled="true"] {
+        @apply text-amber-400 font-semibold cursor-default select-none;
+    }
+}

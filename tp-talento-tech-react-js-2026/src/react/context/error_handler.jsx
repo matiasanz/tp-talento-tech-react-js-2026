@@ -1,6 +1,7 @@
 import { createContext, useState, useContext } from "react";
 import ErrorView from "../views/Error";
 import { NotFoundError } from "../../js/repositories/firebase/client/errors";
+import { TimeoutError } from "../../js/repositories/netlify_server/images_repo";
 
 const errorHandlerContext = createContext();
 
@@ -35,6 +36,8 @@ function getStatus(error) {
     switch(error.name){
         case NotFoundError.name:
             return 404
+        case TimeoutError.name:
+            return 408
         default:
             return 500
     }
