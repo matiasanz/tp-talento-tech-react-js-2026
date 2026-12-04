@@ -5,17 +5,22 @@ import moviesRepo from "../../../../js/repositories/movies_write_repo"
 import { useNavigate } from "react-router-dom"
 import paths from "../../../router/paths"
 import { updateAttributes } from "../../utils"
+import { useErrorHandler } from "../../../context/error_handler"
 const inputClass = "w-full rounded-lg bg-gray-950 border border-gray-700 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
 const labelClass = "block text-xs font-medium text-gray-300 mb-1.5"
 
 export default () => {
-    const [movie, setMovie] = useState(() => new MovieDraft())
+    const [movie, setMovie] = useState(() => new MovieDraft([ new PersonDraft({ id: 1 }) ]))
     const [resultMessage, setResultMessage] = useState('')
     const nextPersonId = useRef(2)
     const navigate = useNavigate()
 
+    const { handleError } = useErrorHandler()
+
     const onSubmitForm = event => sendValue(event, movie, setResultMessage, navigate)
     const onChangeInputValue = updateAttributes(setMovie)
+
+    const onUpdateFile = updateFile(setMovie, handleError)
 
     return (
         <div className="space-y-4">
@@ -35,7 +40,7 @@ export default () => {
                 </div>
 
                 <div>
-                    <label htmlFor="summary" className={labelClass}>Resumen</label>
+                    <label htmlFor="summary" className={labelClass}>Sinopsis</label>
                     <textarea
                         required
                         rows={3}
@@ -43,6 +48,19 @@ export default () => {
                         id="summary"
                         name="summary"
                         value={movie.summary}
+                        onChange={onChangeInputValue}
+                        className={inputClass}
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="releaseDate" className={labelClass}>Fecha de estreno</label>
+                    <input
+                        required
+                        id="releaseDate"
+                        name="releaseDate"
+                        type="date"
+                        value={movie.releaseDate}
                         onChange={onChangeInputValue}
                         className={inputClass}
                     />
@@ -70,7 +88,7 @@ export default () => {
                             name="poster"
                             type="file"
                             accept="image/*"
-                            onChange={updateFile(setMovie)}
+                            onChange={onUpdateFile}
                             className="w-full text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded-lg p-1.5 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 file:cursor-pointer transition"
                         />
                     </div>
@@ -235,16 +253,20 @@ function removeCastMember(setState, id) {
     }))
 }
 
-function updateFile(setState) {
+function updateFile(setState, handleError) {
     return async (event) => {
         const { target: { name, files } } = event
-        const result = await imagesRepo.saveImage(files[0])
-            
-        setState(current => ({
-            ...current,
-            [name]: result.data.url
-        }))
 
+        try{
+            const result = await imagesRepo.saveImage(files[0])
+                
+            setState(current => ({
+                ...current,
+                [name]: result.data.url
+            }))
+        } catch(err){
+            handleError(err)
+        }
     }
 }
 
