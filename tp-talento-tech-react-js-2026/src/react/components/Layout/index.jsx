@@ -12,8 +12,9 @@ export default ({ children }) => (
             {children}
         </main>
 
-        <footer className="bg-gray-900 text-gray-300 p-6 border-t border-gray-800 mt-auto">
+        <footer className="bg-gray-900 text-gray-300 p-6 pb-20 md:pb-6 border-t border-gray-800 mt-auto">
             <Footer />
         </footer>
+
     </div>
 )
