@@ -18,6 +18,15 @@ export default ({ onLogin }) => {
     return (
         <nav className="fixed bottom-0 inset-x-0 z-50 bg-gray-900/95 backdrop-blur border-t border-gray-800 px-2 py-2 text-gray-300 md:static md:bg-transparent md:backdrop-blur-none md:border-0 md:p-0">
             <div className="max-w-7xl mx-auto flex items-center justify-around md:justify-start md:gap-5">
+                {user.role === UserRole.ADMIN && (
+                    <Link
+                        to={ADMIN}
+                        className="navlink text-xs sm:text-sm px-2.5 py-2 md:border-r md:border-gray-800 md:pr-5 md:rounded-r-none"
+                    >
+                        Admin
+                    </Link>
+                )}
+
                 <Link to={HOME} className="navlink text-xs sm:text-sm px-2.5 py-2">
                     Cartelera
                 </Link>
@@ -36,12 +45,6 @@ export default ({ onLogin }) => {
                 </Link>
 
                 <div className="flex items-center gap-2 md:ml-auto md:pl-5 md:border-l md:border-gray-800">
-                    {user.role === UserRole.ADMIN && (
-                        <Link to={ADMIN} className="navlink text-xs sm:text-sm px-2.5 py-2">
-                            Admin
-                        </Link>
-                    )}
-
                     {user.isLoaded && (
                         !user.exists ? (
                             <button
