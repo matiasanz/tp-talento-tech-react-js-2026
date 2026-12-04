@@ -13,7 +13,7 @@ export default function MoviesList() {
     const [searchValue, setSearchValue] = useState("")
     const [canFetchNext, setCanFetchNext] = useState(true)
 
-    const limitPerPage = 1
+    const limitPerPage = 4
 
     const fetchMovies = useCallback((query, lastElement) => {
         const trimmed = query.trim()
