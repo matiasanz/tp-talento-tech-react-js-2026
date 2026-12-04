@@ -35,11 +35,12 @@ export class PersonDraft extends Person {
 }
 
 export class MovieDraft {
-    constructor() {
+    constructor(cast) {
         this.title = ''
         this.poster = ''
         this.summary = ''
         this.durationMinutes = '00:00'
-        this.cast = [ new PersonDraft({ id: 1 }) ]
+        this.releaseDate = ''
+        this.cast = cast
     }
 }
